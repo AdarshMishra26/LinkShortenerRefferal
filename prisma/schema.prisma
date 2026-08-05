@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id       String @id @default(cuid())
+  username String @unique
+  role     String @default("CREATOR") // "ADMIN" or "CREATOR"
+  points   Int    @default(0)
+  links    Link[]
+}
+
+model Link {
+  id         String   @id @default(cuid())
+  shortCode  String   @unique
+  targetUrl  String
+  clicks     Int      @default(0)
+  creatorId  String
+  creator    User     @relation(fields: [creatorId], references: [id])
+  createdAt  DateTime @default(now())
+}

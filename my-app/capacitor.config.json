@@ -1,0 +1,10 @@
+{
+  "appId": "paymentreffereal.com",
+  "appName": "PaymentReferral",
+  "webDir": "dist",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false
+    }
+  }
+}
